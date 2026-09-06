@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     # Third-party apps
     "rest_framework",
+    "rest_framework_simplejwt.token_blacklist",
     "corsheaders",
     # Local apps
     "apps.users",
@@ -64,6 +65,8 @@ MIDDLEWARE = [
 # ============================================================
 
 ROOT_URLCONF = "config.urls"
+
+AUTH_USER_MODEL = "users.User"
 
 
 # ============================================================
@@ -111,12 +114,6 @@ DATABASES = {
     )
 }
 
-# ============================================================
-# CUSTOM USER MODEL
-# ============================================================
-# We will create this model in apps/users/models.py.
-# Keep this commented out until the custom User model is created.
-# AUTH_USER_MODEL = "users.User"
 # ============================================================
 # PASSWORD VALIDATION
 # ============================================================
